@@ -2,7 +2,7 @@ include $(TOPDIR)/rules.mk
 
 PKG_NAME:=pdns-recursor
 PKG_VERSION:=5.2.13
-PKG_RELEASE:=2
+PKG_RELEASE:=2# cotequeiroz
 
 PKG_SOURCE:=$(PKG_NAME)-$(PKG_VERSION)-vendor.tar.zst
 PKG_SOURCE_URL:=@OPENWRT
@@ -57,6 +57,7 @@ DISABLE_NLS:=
 
 CONFIGURE_ARGS += \
 	--sysconfdir=/etc/powerdns \
+	--with-boost="$(STAGING_DIR)/usr" \
 	--with-lua=lua \
 	--without-libcap \
 	--without-libsodium \
