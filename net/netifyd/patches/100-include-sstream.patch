@@ -1,0 +1,11 @@
+--- a/include/nd-util.h
++++ b/include/nd-util.h
+@@ -17,6 +17,8 @@
+ #ifndef _ND_UTIL_H
+ #define _ND_UTIL_H
+ 
++#include <sstream>
++
+ #define ND_SHA1_BUFFER      4096
+ 
+ #define ND_C_RESET          "\033[0m"
