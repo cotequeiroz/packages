@@ -8,13 +8,13 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=perl-authen-sasl-xs
-PKG_VERSION:=1.00
-PKG_RELEASE:=3
+PKG_VERSION:=1.02
+PKG_RELEASE:=1
 
 PKG_SOURCE_NAME:=Authen-SASL-XS
-PKG_SOURCE_URL:=https://www.cpan.org/authors/id/G/GB/GBARR/
+PKG_SOURCE_URL:=https://www.cpan.org/authors/id/T/TI/TIMLEGGE/
 PKG_SOURCE:=$(PKG_SOURCE_NAME)-$(PKG_VERSION).tar.gz
-PKG_HASH:=1b0eaa0e7ac3a45857147d837e3d34c80c6eca1d9fdcb826a213c2a105454234
+PKG_HASH:=fa4fb562aea2a2e2f3a5de677c4188ee721b7e18ce771bd1a4b92b22d2461f47
 
 PKG_LICENSE:=GPL-1.0-or-later Artistic-1.0-Perl
 PKG_MAINTAINER:=Philip Prindeville <philipp@redfish-solutions.com>, Jens Wagner <jens@wagner2013.de>
@@ -23,6 +23,8 @@ PKG_BUILD_DIR:=$(BUILD_DIR)/perl/$(PKG_SOURCE_NAME)-$(PKG_VERSION)
 
 include $(INCLUDE_DIR)/package.mk
 include ../perlmod.mk
+
+TARGET_CFLAGS += -Wno-error=incompatible-pointer-types
 
 define Package/perl-authen-sasl-xs
   SUBMENU:=Perl

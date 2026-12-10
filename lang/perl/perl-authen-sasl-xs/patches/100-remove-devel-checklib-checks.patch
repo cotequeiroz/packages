@@ -1,14 +1,14 @@
 --- a/Makefile.PL
 +++ b/Makefile.PL
-@@ -1,7 +1,6 @@
- # Do yourself a favour, and don't edit this file, see README for build instructions
- 
+@@ -8,7 +8,6 @@ use warnings;
+ use 5.008;
  use ExtUtils::MakeMaker;
+ 
 -use Devel::CheckLib;
  
  my @inc_search = qw(/opt/local/include /usr/local/include);
  my @lib_search = qw(/opt/local/lib64 /usr/local/lib64 /opt/local/lib /usr/local/lib);
-@@ -13,28 +12,13 @@ unless (exists $args{INC} or exists $arg
+@@ -19,28 +18,13 @@ unless (exists $args{INC} or exists $arg
  
    my @incpath = grep {-d} @inc_search;
    my @libpath = grep {-d} @lib_search;
@@ -24,7 +24,7 @@
 +  my $have_sasl2 = 1;
  
    if ($have_sasl2) {
-     $mmopt{DEFINE} = "-DSASL2" unless $use_sasl2;
+     $args{DEFINE} = "-DSASL2" unless $use_sasl2;
    }
    else {
      exit(0) if $use_sasl2;
@@ -37,12 +37,12 @@
 -    );
    }
  
-   $mmopt{INC}  = join " ", map {"-I$_"} @incpath;
-@@ -58,7 +42,6 @@ WriteMakefile(
-           repository => 'http://github.com/gbarr/perl-authen-sasl-xs',
-         },
-         build_requires => {
--          'Devel::CheckLib' => 0,
-         },
-       }
-       )
+   $args{INC}  = join " ", map {"-I$_"} @incpath;
+@@ -52,7 +36,6 @@ my %WriteMakefileArgs = (
+   "ABSTRACT" => "XS code to glue Perl SASL to Cyrus SASL",
+   "AUTHOR" => "Graham Barr <gmbarr\@gmail.com>",
+   "CONFIGURE_REQUIRES" => {
+-    "Devel::CheckLib" => 0,
+     "ExtUtils::MakeMaker" => 0
+   },
+   "DISTNAME" => "Authen-SASL-XS",
