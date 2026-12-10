@@ -2,7 +2,7 @@ include $(TOPDIR)/rules.mk
 
 PKG_NAME:=rtpmidid
 PKG_VERSION:=26.01
-PKG_RELEASE:=1
+PKG_RELEASE:=2# cotequeiroz
 
 PKG_SOURCE_PROTO:=git
 PKG_SOURCE_URL:=https://github.com/davidmoreno/rtpmidid
@@ -16,18 +16,12 @@ PKG_LICENSE_FILES:=LICENSE.md LICENSE-lib.txt LICENSE-daemon.txt
 include $(INCLUDE_DIR)/package.mk
 include $(INCLUDE_DIR)/cmake.mk
 
-# There seems to be problem with c++20 str format and constexpr.
-# Force c++17 and libfmt and re-evaluate at the next release.
-CMAKE_OPTIONS += \
-	-DCPP_VERSION=17 \
-	-DUSE_FMT=ON
-
 define Package/rtpmidid
   SECTION:=sound
   CATEGORY:=Sound
   TITLE:=RTP MIDI User Space Driver Daemon for Linux
   URL:=https://github.com/davidmoreno/rtpmidid/
-  DEPENDS:=+alsa-lib +libavahi-client +libfmt
+  DEPENDS:=+alsa-lib +libavahi-client +libstdcpp
 endef
 
 define Package/rtpmidid/description
